@@ -1,0 +1,30 @@
+/* Configuração da section para a transição suave */
+.transition-section {
+  position: relative;
+  height: 160px; /* Altura ajustável */
+  background: linear-gradient(
+    135deg,
+    #f0f8ff 0%,    /* alice-blue */
+    #fef5e7 50%,    /* bege claro */
+    #8B0000 100%    /* crimson */
+  );
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Overlay para brilho suave ao centro */
+.transition-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.15) 0%, /* Brilho leve */
+    transparent 70%              /* Transição suave */
+  );
+  pointer-events: none;
+}

@@ -1,0 +1,560 @@
+.hero {
+  min-height: 100vh;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--alice-blue) 0%, #e6f2ff 100%);
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(139, 0, 0, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+}
+
+.title-highlight {
+  color: var(--crimson);
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.primary-btn, .secondary-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background: var(--crimson);
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #a00000;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--crimson);
+  border: 2px solid var(--crimson);
+}
+
+.secondary-btn:hover {
+  background: var(--crimson);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pizza-circle {
+  position: relative;
+  top: 2rem;
+  width: 380px;
+  height: 380px;
+  background: linear-gradient(135deg, var(--crimson), #a00000);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 20px 60px rgba(139, 0, 0, 0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.pizza-emoji {
+  font-size: 12rem;
+  animation: spin 20s linear infinite;
+}
+
+.pizza-image {
+  height: 485px;
+  width: 485px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-stats {
+  max-width: 1200px;
+  margin: 4rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(280px, 1fr));
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  transition: all 0.4s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.stat-item:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+
+.stat-item:hover::before {
+  top: 0;
+  left: 0;
+  opacity: 1;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: rgba(6, 5, 5, 0.75);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.stat-item:hover .stat-label {
+  color: rgba(255, 255, 255, 1);
+}
+
+/* ============================================ */
+/* RESPONSIVIDADE */
+/* ============================================ */
+
+/* Tablets e telas médias */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 6rem 2rem 3rem;
+  }
+
+  .hero-content {
+    gap: 3rem;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .pizza-circle {
+    width: 320px;
+    height: 320px;
+  }
+
+  .pizza-image {
+    height: 400px;
+    width: 400px;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Tablets pequenos */
+@media (max-width: 768px) {
+  .hero {
+    padding: 5rem 1.5rem 3rem;
+    min-height: auto;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .hero-text {
+    order: 1;
+  }
+
+  .hero-image {
+    order: 2;
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
+    max-width: 100%;
+    margin: 0 auto 2rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pizza-circle {
+    width: 280px;
+    height: 280px;
+    top: 0;
+  }
+
+  .pizza-image {
+    height: 350px;
+    width: 350px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .stat-item {
+    padding: 1.5rem;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.95rem;
+  }
+}
+
+/* Smartphones grandes */
+@media (max-width: 480px) {
+  .hero {
+    padding: 4rem 1rem 2rem;
+  }
+
+  .hero-content {
+    gap: 2rem;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .primary-btn, .secondary-btn {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .pizza-circle {
+    width: 240px;
+    height: 240px;
+  }
+
+  .pizza-image {
+    height: 300px;
+    width: 300px;
+  }
+
+  .hero-stats {
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+
+  .stat-item {
+    padding: 1.25rem;
+  }
+
+  .stat-number {
+    font-size: 2.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* iPhone 14 Pro Max, Galaxy S21+ (430px) */
+@media (max-width: 430px) {
+  .hero-title {
+    font-size: 2.125rem;
+  }
+
+  .pizza-circle {
+    width: 220px;
+    height: 220px;
+  }
+
+  .pizza-image {
+    height: 280px;
+    width: 280px;
+  }
+}
+
+/* Pixel 7, iPhone 14 Pro (393px) */
+@media (max-width: 393px) {
+  .hero {
+    padding: 3.5rem 1rem 2rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .primary-btn, .secondary-btn {
+    padding: 0.8rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .pizza-circle {
+    width: 200px;
+    height: 200px;
+  }
+
+  .pizza-image {
+    height: 260px;
+    width: 260px;
+  }
+
+  .hero-stats {
+    gap: 0.875rem;
+  }
+
+  .stat-item {
+    padding: 1rem;
+    border-radius: 15px;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+  }
+}
+
+/* Galaxy S20, iPhone 12/13 mini (390px) */
+@media (max-width: 390px) {
+  .hero {
+    padding: 3.5rem 0.875rem 2rem;
+  }
+
+  .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.925rem;
+    padding: 0 0.5rem;
+  }
+
+  .hero-buttons {
+    padding: 0 0.5rem;
+  }
+
+  .primary-btn, .secondary-btn {
+    padding: 0.75rem 1.125rem;
+    font-size: 0.875rem;
+  }
+
+  .pizza-circle {
+    width: 195px;
+    height: 195px;
+  }
+
+  .pizza-image {
+    height: 255px;
+    width: 255px;
+  }
+
+  .stat-item {
+    padding: 0.95rem;
+  }
+
+  .stat-number {
+    font-size: 1.95rem;
+  }
+
+  .stat-label {
+    font-size: 0.775rem;
+  }
+}
+
+/* Smartphones muito pequenos (360px) */
+@media (max-width: 360px) {
+  .hero {
+    padding: 3rem 0.75rem 1.75rem;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.875rem;
+    padding: 0 0.25rem;
+  }
+
+  .primary-btn, .secondary-btn {
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .pizza-circle {
+    width: 180px;
+    height: 180px;
+  }
+
+  .pizza-image {
+    height: 240px;
+    width: 240px;
+  }
+
+  .stat-item {
+    padding: 0.875rem;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* Ajustes para animações em dispositivos móveis */
+@media (max-width: 768px) {
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Desabilitar animações complexas em telas muito pequenas */
+@media (max-width: 390px) {
+  .hero{
+    height: 75rem;
+  }
+  .hero-content {
+    position: relative;
+    top: 10rem;
+  }
+  .hero-image {
+    left: 0rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  .pizza-image {
+    height: 280px;
+    width: 275px;
+    right: 2rem;
+  }
+  .hero-stats {
+    position: relative;
+    top: 10rem;
+  }
+  .pizza-emoji {
+    animation: spin 30s linear infinite;
+  }
+  
+  .stat-item:hover {
+    transform: translateY(-5px);
+  }
+}

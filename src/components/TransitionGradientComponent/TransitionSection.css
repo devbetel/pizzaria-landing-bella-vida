@@ -1,0 +1,32 @@
+/* Transição suave de #F0F8FF (alice-blue) → #8B0000 (crimson) */
+.transition-section {
+  position: relative;
+  height: 160px;
+  background: linear-gradient(
+    180deg,
+    #F0F8FF   0%,    /* alice-blue */
+    #d6e8f5  18%,    /* azul muito claro */
+    #bcc8d8  35%,    /* cinza-azulado */
+    #9b8a96  52%,    /* mauve neutro */
+    #8f4040  70%,    /* vermelho médio */
+    #8B0000  100%    /* crimson */
+  );
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Suave brilho central para dar volume à transição */
+.transition-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
