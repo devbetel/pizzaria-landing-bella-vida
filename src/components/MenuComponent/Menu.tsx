@@ -65,7 +65,7 @@ const Menu = () => {
               <p className="card-description">{pizza.description}</p>
               <div className="card-footer">
                 <span className="card-price">{pizza.price}</span>
-                <button className="add-button">Adicionar</button>
+                <button className="add-button" onClick={() => alert("Este botão é apenas para demonstração.")}>Adicionar</button>
               </div>
             </div>
           ))}

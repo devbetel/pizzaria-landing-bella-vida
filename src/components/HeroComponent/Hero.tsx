@@ -15,12 +15,12 @@ const Hero = () => {
             Experimente a tradição italiana com um toque brasileiro!
           </p>
           <div className="hero-buttons" data-aos="fade-up" data-aos-delay="400">
-            <button className="primary-btn">
-              Ver Cardápio
-            </button>
-            <button className="secondary-btn">
-              Fazer Pedido
-            </button>
+          <button className="primary-btn" onClick={() => alert("Este botão é apenas para demonstração.")}>
+  Ver Cardápio
+</button>
+<button className="secondary-btn" onClick={() => alert("Este botão é apenas para demonstração.")}>
+  Fazer Pedido
+</button>
           </div>
         </div>
         

@@ -156,7 +156,7 @@ const Contact = () => {
               </div>
 
               <button type="submit" className="form-button">
-                <span className="button-text">Enviar Mensagem</span>
+                <span className="button-text" onClick={() => alert("Este botão é apenas para demonstração.")}>Enviar Mensagem</span>
                 <span className="button-icon">→</span>
               </button>
             </form>
