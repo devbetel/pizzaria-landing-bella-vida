@@ -1,0 +1,27 @@
+.flavor-band {
+  position: relative;
+  z-index: 3;
+  padding-block: 15px;
+  background: linear-gradient(90deg, #d64822 0%, #ee5c33 48%, #e8552f 100%);
+  color: #1a0d07;
+  border-block: 1px solid rgba(11, 8, 6, 0.28);
+  overflow: hidden;
+}
+
+.flavor-band__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 460;
+  font-size: clamp(1.3rem, 2vw, 1.72rem);
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.flavor-band__star {
+  flex: none;
+  opacity: 0.85;
+}

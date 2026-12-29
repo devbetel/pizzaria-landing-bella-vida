@@ -1,0 +1,435 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(118px, 16vh, 168px) 0 clamp(72px, 9vh, 100px);
+  overflow: clip;
+  background: var(--bg);
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 56% at 76% 44%, rgba(232, 85, 47, 0.2), transparent 66%),
+    radial-gradient(50% 50% at 4% 0%, rgba(232, 85, 47, 0.06), transparent 60%),
+    linear-gradient(180deg, #0d0907 0%, var(--bg) 62%, #090605 100%);
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+}
+
+/* ---------- entrance ---------- */
+.hero-rise {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: riseIn 0.8s var(--ease-out) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+.hero__title .mask-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0.16em 0.17em;
+  margin: -0.08em -0.16em -0.17em;
+}
+
+.hero__title .mask-line > span {
+  display: block;
+  white-space: nowrap;
+  transform: translateY(114%);
+  animation: lineUp 1s var(--ease-expo) forwards;
+  animation-delay: calc(0.12s + var(--i, 0) * 0.1s);
+}
+
+/* ---------- copy ---------- */
+.hero__copy {
+  position: relative;
+  z-index: 3;
+}
+
+.hero__eyebrow {
+  margin-bottom: clamp(22px, 3vh, 32px);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 390;
+  font-size: clamp(2.85rem, 6.45vw, 5.9rem);
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+  color: var(--cream);
+  margin-bottom: clamp(22px, 3.2vh, 34px);
+}
+
+.hero__title .accent {
+  font-weight: 350;
+  padding-right: 0.08em;
+}
+
+.hero__sub {
+  max-width: 30.5rem;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: clamp(26px, 3.6vh, 38px);
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(26px, 3.6vh, 38px);
+}
+
+.hero__cta .magnetic {
+  display: inline-block;
+}
+
+.hero__trust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.hero__stars {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--gold);
+}
+
+.hero__trust strong {
+  color: var(--cream);
+  font-weight: 800;
+}
+
+.hero__dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted-2);
+  margin: 0 9px 2px;
+}
+
+/* ---------- visual ---------- */
+.hero__visual {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: clamp(340px, 40vw, 570px);
+}
+
+.hero__rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero__rings span {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 236, 222, 0.07);
+}
+
+.hero__rings span:nth-child(1) {
+  width: 94%;
+}
+
+.hero__rings span:nth-child(2) {
+  width: 114%;
+  border-color: rgba(244, 236, 222, 0.05);
+}
+
+.hero__rings span:nth-child(3) {
+  width: 134%;
+  border-style: dashed;
+  border-color: rgba(244, 236, 222, 0.07);
+}
+
+.hero__pizza-glow {
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 85, 47, 0.36),
+    rgba(232, 85, 47, 0.08) 46%,
+    transparent 70%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+.hero__pizza {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+}
+
+.hero__pizza .magnetic__inner {
+  width: 100%;
+}
+
+.hero__pizza img {
+  width: 112%;
+  max-width: none;
+  height: auto;
+  margin: -6%;
+  border-radius: 50%;
+  animation: spin 90s linear infinite;
+  filter: drop-shadow(0 44px 46px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 60px rgba(232, 85, 47, 0.16));
+}
+
+/* ---------- rotating seal ---------- */
+.hero__seal {
+  position: absolute;
+  z-index: 4;
+  top: -1%;
+  right: -3%;
+  width: clamp(92px, 9.6vw, 128px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.hero__seal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 28s linear infinite;
+}
+
+.hero__seal-ring text {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.55px;
+  fill: var(--cream);
+  text-transform: uppercase;
+}
+
+.hero__seal-core {
+  display: grid;
+  place-items: center;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--ember-bright);
+  background: rgba(14, 10, 8, 0.78);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- floating craft chips ---------- */
+.hero__chip {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 16px 9px 9px;
+  border-radius: 18px;
+  background: rgba(18, 13, 10, 0.74);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.75);
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.hero__chip--a {
+  left: -1%;
+  top: 15%;
+  animation-delay: -2.5s;
+}
+
+.hero__chip--b {
+  right: -2%;
+  bottom: 13%;
+}
+
+.hero__chip-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(232, 85, 47, 0.16);
+  color: var(--ember-bright);
+  flex: none;
+}
+
+.hero__chip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 520;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+
+.hero__chip small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- scroll cue ---------- */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  transition: color 0.3s var(--ease-io);
+}
+
+.hero__scroll:hover {
+  color: var(--cream);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(180deg, transparent, var(--ember));
+}
+
+/* ---------- responsive ---------- */
+@media (max-height: 780px) and (min-width: 981px) {
+  .hero__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero {
+    min-height: 0;
+    padding: 116px 0 64px;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .hero__title {
+    font-size: clamp(2.7rem, 10.4vw, 4.8rem);
+  }
+  .hero__sub {
+    max-width: 34rem;
+  }
+  .hero__visual {
+    min-height: 0;
+    padding: 12px 0 8px;
+  }
+  .hero__pizza {
+    width: min(74vw, 430px);
+  }
+  .hero__seal {
+    top: 0;
+    right: 4%;
+    width: 96px;
+  }
+  .hero__chip--a {
+    left: 3%;
+    top: 6%;
+  }
+  .hero__chip--b {
+    right: 3%;
+    bottom: 4%;
+  }
+  .hero__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 102px 0 56px;
+  }
+  .hero__grid {
+    gap: 28px;
+  }
+  .hero__title {
+    font-size: clamp(2.35rem, 11.2vw, 3.1rem);
+    letter-spacing: -0.03em;
+  }
+  .hero__visual {
+    padding-top: 18px;
+    margin-top: 4px;
+  }
+  .hero__pizza {
+    width: min(80vw, 340px);
+  }
+  .hero__seal {
+    width: 84px;
+    right: 0;
+    top: 0;
+  }
+  .hero__seal-ring text {
+    font-size: 10.2px;
+    letter-spacing: 1.6px;
+  }
+  .hero__chip {
+    padding: 7px 12px 7px 7px;
+    gap: 9px;
+    border-radius: 15px;
+  }
+  .hero__chip-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .hero__chip strong {
+    font-size: 1rem;
+  }
+  .hero__chip small {
+    font-size: 0.64rem;
+  }
+  .hero__chip--a {
+    left: 0;
+    top: 8%;
+  }
+  .hero__chip--b {
+    right: 0;
+    bottom: 2%;
+  }
+  .hero__rings span:nth-child(3) {
+    display: none;
+  }
+}
